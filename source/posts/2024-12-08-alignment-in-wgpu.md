@@ -15,11 +15,13 @@ struct Uniform {
 }
 ```
 
+The most important thing to learn from this post is that Rust alignment and WGSL alignment do not match. I didn't know this and it was driving me crazy.
+
 o: offset
 a: alignment
 s: size
 // wgsl code
-```
+```wgsl
 struct Uniforms {
     byte_2: f32, // o: 0, a: 4, s: 4
     vec3_1: vec3<f32>, // o: 16, a: 16, s: 12
@@ -29,7 +31,7 @@ struct Uniforms {
 ```
 
 // rust code
-```
+```rust
 #[repr(C)]
 #[derive(Debug, Copy, Clone, bytemuck::Pod, bytemuck::Zeroable)]
 pub struct TestUniform {
