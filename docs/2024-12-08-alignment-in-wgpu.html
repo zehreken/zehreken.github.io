@@ -43,8 +43,17 @@
             <h5>2024-12-08</h5>
             <div class="tag-nav"><a href="tags/wgpu.html" class="tag-pill">#wgpu</a><a href="tags/rust.html" class="tag-pill">#rust</a><a href="tags/winit.html" class="tag-pill">#winit</a></div>
             <h1>Alignment in WGPU</h1>
-            <p>I've been hitting my head to the wall while trying to understand alignment in wgpu. I wanted to add some working and non-working examples so that it can be better understood easier.</p>
-<p>// wgsl code</p>
+            <p>I've been hitting my head to the wall while trying to understand alignment in wgpu. I wanted to add some working and non-working examples so that I can understand it better. </p>
+<p>First of all <a href="https://www.w3.org/TR/WGSL/#alignment-and-size">this page</a> has a lot of useful information. Instant surprise, <code>bool</code> in wgsl is 4 bytes. But then it does not really matter since you cannot use it a uniform. I don't understand its use case at the moment.</p>
+<p>So the below shader won't compile.</p>
+<pre class="prettyprint linenums lang-wgsl">struct Uniform {
+    bool_1: bool
+}
+</pre>
+<p>o: offset
+a: alignment
+s: size
+// wgsl code</p>
 <pre class="prettyprint linenums">struct Uniforms {
     byte_2: f32, // o: 0, a: 4, s: 4
     vec3_1: vec3&lt;f32&gt;, // o: 16, a: 16, s: 12

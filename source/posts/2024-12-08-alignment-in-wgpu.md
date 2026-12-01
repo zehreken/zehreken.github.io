@@ -1,11 +1,23 @@
 layout = "post"
 title = "Alignment in WGPU"
 created = "2024-12-08"
-updated = "2024-12-08"
+updated = "2026-11-30"
 tags = "#wgpu #rust #winit"
 markdown = """
-I've been hitting my head to the wall while trying to understand alignment in wgpu. I wanted to add some working and non-working examples so that it can be better understood easier.
+I've been hitting my head to the wall while trying to understand alignment in wgpu. I wanted to add some working and non-working examples so that I can understand it better. 
 
+First of all [this page](https://www.w3.org/TR/WGSL/#alignment-and-size) has a lot of useful information. Instant surprise, `bool` in wgsl is 4 bytes. But then it does not really matter since you cannot use it a uniform. I don't understand its use case at the moment.
+
+So the below shader won't compile.
+```wgsl
+struct Uniform {
+    bool_1: bool
+}
+```
+
+o: offset
+a: alignment
+s: size
 // wgsl code
 ```
 struct Uniforms {
