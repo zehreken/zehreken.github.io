@@ -32,20 +32,18 @@ struct A {
 struct A {
     uint8_t a;
     uint32_t b;
-    uint32_t c
+    uint8_t c;
 };
 ```
 
-The C++ struct above has alignment of 4 since uint32_t is 4 bytes and size of 12. The Rust struct above has alignment of 4 since u32 is 4 bytes but size is 8. I said that Rust and C++ is similar but Rust compiler reorders the members to avoid padding. This is where #[repr(C)] attribute comes in. It tells the Rust compiler to skip reordering. And this is necessary when we want the Rust struct match another struct in a different language. 
+The C++ struct above has alignment of 4 since uint32_t is 4 bytes and size of 12. The Rust struct above has alignment of 4 since u32 is 4 bytes but size is 8. I said that Rust and C++ is similar but Rust compiler might reorder the members to avoid padding. This is where #[repr(C)] attribute comes in. It tells the Rust compiler to skip reordering. And this is necessary when we want the Rust struct layout as we designed.
 
 In WGSL the rule for alignment is similar which is maximum alignment of any member or
 ```
 struct S with members M1...MN
 max(AlignOfMember(S, 1), ... , AlignOfMember(S, N))
 ```
-o: offset
-a: alignment
-s: size
+o: offset, a: alignment, s: size
 // wgsl code
 ```wgsl
 struct Uniforms {
@@ -66,16 +64,13 @@ rule for offset = roundUp(align, prev_offset + prev_size)
 #[derive(Debug, Copy, Clone, bytemuck::Pod, bytemuck::Zeroable)]
 struct TestUniform {
     float_a: f32,
-    vec3_a: [f32; 3],
+    vec3_a: [f32; 3], // padding
     vec3_b: [f32; 3],
-    float_b: f32,
+    times: f32,
     mat44: [[f32; 4]; 4],
 } // alignment: 4, size: 96
 ```
-without pad_1, it compiles fine but vec3_1 is aligned properly, so the value on wgsl side is bogus
-
-Since 112 is a multiple of 16, no additional padding is required at the end of the struct.
-Imagine this struct, alignment is determined by the largest alignment required for any of the fields.
-some words to explain
-stride:
+without vec3_a(padding), it compiles fine but vec3_b is not aligned properly, so the value on wgsl side is bogus
+s
+The reason this requires padding is the difference in alignment. WGSL struct member vec3 has align of 16 and Rust struct member [f32; 3] has align of 4. WGSL adds padding automatically but without padding on Rust side, bites do not match.
 """
