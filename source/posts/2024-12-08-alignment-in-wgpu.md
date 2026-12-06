@@ -4,7 +4,7 @@ created = "2024-12-08"
 updated = "2026-11-30"
 tags = "#wgpu #rust #c++ #winit"
 markdown = """
-I've been hitting my head to the wall while trying to understand alignment in wgpu. I want to add some working and non-working examples so that I can understand it better. 
+I've been hitting my head against the wall while trying to understand alignment in wgpu. I want to add some working and non-working examples so that I can understand it better. 
 
 I used [this page](https://www.w3.org/TR/WGSL/#alignment-and-size) a lot, it has a lot of useful information. Instant surprise, `bool` in WGSL is 4 bytes. But then it does not really matter in this context since you cannot use it in a uniform.
 
@@ -19,7 +19,7 @@ var<uniform> uniform: Uniform;
 ```
 
 Rust alignment and WGSL alignment do not match. I didn't know this and it was driving me crazy. Let's remember Rust and C++ alignment first.
-Rust, similar to C++ has two rules for size and alignment. Alignment of a struct is the maximum alignment of any member, and size is rounded up to a multiple of that alignment, so arrray elements stay aligned.
+Rust, similar to C++ has two rules for size and alignment. Alignment of a struct is the maximum alignment of any member, and size is rounded up to a multiple of that alignment, so array elements stay aligned.
 
 ```rust
 struct A {
@@ -36,7 +36,7 @@ struct A {
 };
 ```
 
-The C++ struct above has alignment of 4 since uint32_t is 4 bytes and size of 12. The Rust struct above has alignment of 4 since u32 is 4 bytes but size is 8. I said that Rust and C++ is similar but Rust compiler might reorder the members to avoid padding. This is where #[repr(C)] attribute comes in. It tells the Rust compiler to skip reordering. And this is necessary when we want the Rust struct layout as we designed.
+The C++ struct above has alignment of 4 since uint32_t is 4 bytes and size of 12. The Rust struct above has alignment of 4 since u32 is 4 bytes but size is 8. I said that Rust and C++ are similar but Rust compiler might reorder the members to avoid padding. This is where #[repr(C)] attribute comes in. It tells the Rust compiler to skip reordering. And this is necessary when we want the Rust struct layout as we designed.
 
 In WGSL the rule for alignment is similar which is maximum alignment of any member or
 ```
@@ -70,7 +70,11 @@ struct TestUniform {
     mat44: [[f32; 4]; 4],
 } // alignment: 4, size: 96
 ```
-without vec3_a(padding), it compiles fine but vec3_b is not aligned properly, so the value on wgsl side is bogus
-s
-The reason this requires padding is the difference in alignment. WGSL struct member vec3 has align of 16 and Rust struct member [f32; 3] has align of 4. WGSL adds padding automatically but without padding on Rust side, bites do not match.
+without vec3_a(padding), it compiles fine but vec3_b is not aligned properly, and wgpu throws a runtime error.
+```
+In bind group index 0, the buffer bound at binding index 0 is bound with size 84 where the shader expects 96.
+```
+Without the padding the Rust struct size is now 84 bytes but the shader expects 96.
+
+The reason this requires padding is the difference in alignment. WGSL struct member vec3 has align of 16 and Rust struct member [f32; 3] has align of 4. WGSL adds padding automatically but without padding on Rust side, bytes do not match.
 """
