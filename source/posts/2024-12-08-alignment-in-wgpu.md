@@ -56,7 +56,9 @@ struct Uniforms {
 Based on this alignment of the struct above is max(4, 16, 4, 16) = 16. And the size is 96. Let's examine this carefully.
 float_a starts at offset 0 since it is the first member and it is size 4 and align of 4. Then vec3_a comes but it has align of 16, so the offset must be a multiple of the alignment, that is 16. This means we have 12 bytes padding just after float_a. vec3_a has alignment 16 but size 12, so this moves our offset to 28 and then time comes. time has size 4 and align of 4. 28 is a multiple of 4 so we don't need any padding and time can fill the gap. then comes mat44_a, which has align of 16 and since 32 is a multiple of 16, mat44_a can sit at offset 32.
 
-rule for offset = roundUp(align, prev_offset + prev_size)
+for struct S
+rule for offset = roundUp(align(S), prev_offset + prev_size)
+rule for size = roundUp(AlignOf(S), justPastLastMember)
 
 // rust code
 ```rust
