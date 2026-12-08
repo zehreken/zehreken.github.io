@@ -12,7 +12,7 @@ Since I have some knowledge of Rust, when I started to study modern C++, I thoug
 
 In this post, I want to explore the smart pointers that C++ provides, namely the unique, shared and weak pointer types, which were added to the language with C++11. I came up with this simple example which uses all three smart pointers in C++ and also resembles real-life code.
 
-### `std::unique_ptr<T>`
+### std::unique_ptr<T>
 This pointer type is what I love most about Rust, strict single ownership. In Rust terms, this is the same as `Box<T>`. There can only be one owner of a resource. Let's look at this Texture class:
 
 ```cpp
@@ -72,7 +72,7 @@ fn main() {
 
 Rust catches the problem during compilation and prevents you from shooting yourself in the foot.
 
-### `std::shared_ptr<T>`
+### std::shared_ptr<T>
 Rust has two reference-counted pointers, `Arc<T>` and `Rc<T>`. Because the reference counter is atomic for the shared pointer in C++, it is similar to Rust's `Arc<T>`. Reference-counted pointer means there can be multiple pointers to the same resource and each pointer increments the counter. In Rust, there is a strict rule that even with `Arc<T>`, it is not mutable. In C++, `shared_ptr<T>` lets anyone mutate the value, but you can use `shared_ptr<const T>`.
 
 To continue with the example, let's add an Enemy class. Enemy objects hold their textures through a shared pointer. But why don't we use a unique pointer? We can't use a unique pointer here because that would mean each enemy would have its own copy of the texture, which would increase the memory usage.
@@ -127,7 +127,7 @@ Use count: 1
 
 You can see in the output of our new program that as we create more enemies and pass the texture as a shared pointer, the use count on the shared pointer goes up. And I specifically put the enemies in their own scope so that they get destroyed before the program ends and just after that the use count drops to 1 again.
 
-### `std::weak_ptr<T>`
+### std::weak_ptr<T>
 As the name suggests, this is the same thing as Weak in Rust. To use a weak pointer, I'll add one more class to our program. TextureCache is responsible for loading the texture once and handing it over to the Enemy with a shared pointer. In the cache it holds a weak reference, the reason for that is we don't want to keep the textures alive when there are no enemies using them. What will happen with this implementation is when all the enemies that use the same texture are destroyed, the texture will also be destroyed because the shared pointer count will reach 0. Since weak pointer does not increase the counter, it is perfect for this use case.
 
 ```cpp
