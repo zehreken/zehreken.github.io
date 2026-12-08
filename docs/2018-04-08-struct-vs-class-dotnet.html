@@ -43,19 +43,14 @@
             <h5>2018-04-08</h5>
             <div class="tag-nav"><a href="tags/computer-science.html" class="tag-pill">#computer-science</a><a href="tags/dot-net.html" class="tag-pill">#dot-net</a></div>
             <h1>Struct vs. Class in .NET</h1>
-            <p><strong>Lately</strong>, I've made a very important mistake while using structs in our persistency system(save/load game).
-So I wanted to write this post, which may help others, especially <strong>Unity</strong> developers. Since they mostly use C#
-in their programs.</p>
-<p>So what is the difference between a <strong>struct</strong> and a <strong>class</strong>?
-Everybody should and probably do know by heart that, struct is a <em>value type</em> and class is a <em>reference type</em> in C#.
-The things is most people do not know what this means and what are the effects.
-I am going to give some examples to explain these effects.</p>
+            <p><strong>Lately</strong>, I've made a very important mistake while using structs in our persistency system(save/load game). So I wanted to write this post, which may help others, especially <strong>Unity</strong> developers. Since they mostly use C# in their programs.</p>
+<p>So what is the difference between a <strong>struct</strong> and a <strong>class</strong>? Everybody should and probably do know by heart that, struct is a <em>value type</em> and class is a <em>reference type</em> in C#. The things is most people do not know what this means and what are the effects. I am going to give some examples to explain these effects.</p>
 <ul>
 <li>The <strong>new</strong> keyword. You can create a struct without using the <strong>new</strong> keyword, but then you need to assign all of the fields manually</li>
 </ul>
-<pre class="prettyprint linenums">struct MyStruct
+<pre class="prettyprint linenums lang-csharp">struct MyStruct
 {
-	public int a;
+    public int a;
 }
 MyStruct myStruct;
 myStruct.a = 1; // Don't do this and you are going to get a compile error
@@ -64,49 +59,48 @@ myStruct.a = 1; // Don't do this and you are going to get a compile error
 <ul>
 <li>Extension methods for structs won't modify the actual object</li>
 </ul>
-<pre class="prettyprint linenums">public static void UpdateA(this MyStruct ms)
+<pre class="prettyprint linenums lang-csharp">public static void UpdateA(this MyStruct ms)
 {
-	ms.a += 1; // The passed ms object's field 'a' is still 1, remember pass by value
+    ms.a += 1; // The passed ms object's field 'a' is still 1, remember pass by value
 }
 </pre>
 <ul>
 <li>Still a result of being a value type, you should be careful with <strong>recursion</strong></li>
 </ul>
-<pre class="prettyprint linenums">public static MyStruct RecursiveA(MyStruct ms)  
-{  
-	ms.a += 1;
-	if (ms.a &lt; 10)
-	{
-		RecursiveA(ms);
-	}
-	return ms;
+<pre class="prettyprint linenums lang-csharp">public static MyStruct RecursiveA(MyStruct ms)
+{
+    ms.a += 1;
+    if (ms.a &lt; 10)
+    {
+        RecursiveA(ms);
+    }
+    return ms;
 }
 
 ms = RecursiveA(ms);
 </pre>
-<p>The function above will still terminate when ms.a is 10 but the value of the actual ms.a will be 1.
-You can solve this problem by using a class of course or you can assign ms inside the function like this.</p>
-<pre class="prettyprint linenums">public static MyStruct RecursiveA(MyStruct ms)  
-{  
-	ms.a += 1;
-	if (ms.a &lt; 10)
-	{
-		ms = RecursiveA(ms);
-	}
-	return ms;
+<p>The function above will still terminate when ms.a is 10 but the value of the actual ms.a will be 1. You can solve this problem by using a class of course or you can assign ms inside the function like this.</p>
+<pre class="prettyprint linenums lang-csharp">public static MyStruct RecursiveA(MyStruct ms)
+{
+    ms.a += 1;
+    if (ms.a &lt; 10)
+    {
+        ms = RecursiveA(ms);
+    }
+    return ms;
 }
 </pre>
 <ul>
 <li>If you use the <strong>ref</strong> keyword, the struct will be passed by reference(its location in memory)</li>
 </ul>
-<pre class="prettyprint linenums">public static MyStruct RecursiveA(ref MyStruct ms)  
-{  
-	ms.a += 1;
-	if (ms.a &lt; 10)
-	{
-		RecursiveA(ref ms);
-	}
-	return ms;
+<pre class="prettyprint linenums lang-csharp">public static MyStruct RecursiveA(ref MyStruct ms)
+{
+    ms.a += 1;
+    if (ms.a &lt; 10)
+    {
+        RecursiveA(ref ms);
+    }
+    return ms;
 }
 // When this terminates the value of ms.a will be 10
 RecursiveA(ref ms);

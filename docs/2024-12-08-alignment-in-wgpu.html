@@ -43,7 +43,7 @@
             <h5>2024-12-08</h5>
             <div class="tag-nav"><a href="tags/wgpu.html" class="tag-pill">#wgpu</a><a href="tags/rust.html" class="tag-pill">#rust</a><a href="tags/c++.html" class="tag-pill">#c++</a></div>
             <h1>Alignment in wgpu</h1>
-            <p>I've been hitting my head against the wall, trying to understand alignment in <strong>wgpu</strong> uniforms. This post is basically my notes and tests on <strong>wgpu</strong> alignment. I thought it might prove useful for others as well.</p>
+            <p><strong>I've</strong> been hitting my head against the wall, trying to understand alignment in <strong>wgpu</strong> uniforms. This post is basically my notes and tests on <strong>wgpu</strong> alignment. I thought it might prove useful for others as well.</p>
 <p>I used <a href="https://www.w3.org/TR/WGSL/#alignment-and-size">this page</a> a lot, it has a lot of useful information. Instant surprise, <code>bool</code> in <strong>WGSL</strong> is 4 bytes. But then it does not really matter in this context since you cannot use it in a uniform.</p>
 <pre class="prettyprint linenums lang-wgsl">struct WrongUniform {
     flag: bool
