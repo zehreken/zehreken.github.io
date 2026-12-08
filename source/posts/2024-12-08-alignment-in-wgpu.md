@@ -2,20 +2,20 @@ layout = "post"
 title = "[DRAFT] Alignment in WGPU"
 created = "2024-12-08"
 updated = "2026-11-30"
-tags = "#wgpu #rust #c++ #winit"
+tags = "#wgpu #rust #c++"
 markdown = """
-I've been hitting my head against the wall while trying to understand alignment in wgpu. I want to add some working and non-working examples so that I can understand it better. 
+I've been hitting my head against the wall, trying to understand alignment in wgpu uniforms. This post is basically my notes and tests about on wgpu alignment. I thought it might prove useful for others as well.
 
 I used [this page](https://www.w3.org/TR/WGSL/#alignment-and-size) a lot, it has a lot of useful information. Instant surprise, `bool` in WGSL is 4 bytes. But then it does not really matter in this context since you cannot use it in a uniform.
 
-For example the shader below won't compile.
+For example the shader below will throw an error at runtime complaining that the type is not host-shareable. It does not mention which type though.
 ```wgsl
-struct Uniform {
-    bool_1: bool
+struct WrongUniform {
+    flag: bool
 }
 
 @group(0) @binding(0)
-var<uniform> uniform: Uniform;
+var<uniform> wrong_uniform: WrongUniform;
 ```
 
 Rust alignment and WGSL alignment do not match. I didn't know this and it was driving me crazy. Let's remember Rust and C++ alignment first.
