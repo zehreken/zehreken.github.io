@@ -18,6 +18,7 @@ struct WrongUniform {
 var<uniform> wrong_uniform: WrongUniform;
 ```
 
+### The Problem
 Rust alignment and WGSL alignment do not match. Let's remember Rust and C++ alignment first.
 Rust, similar to C++, has two rules for size and alignment. Alignment of a struct is the maximum alignment of any member, and size is rounded up to a multiple of that alignment, so array elements stay aligned.
 

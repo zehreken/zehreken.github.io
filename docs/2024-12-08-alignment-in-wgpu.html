@@ -53,6 +53,7 @@
 @group(0) @binding(0)
 var&lt;uniform&gt; wrong_uniform: WrongUniform;
 </pre>
+<h3>The Problem</h3>
 <p>Rust alignment and WGSL alignment do not match. Let's remember Rust and C++ alignment first.
 Rust, similar to C++, has two rules for size and alignment. Alignment of a struct is the maximum alignment of any member, and size is rounded up to a multiple of that alignment, so array elements stay aligned.</p>
 <pre class="prettyprint linenums lang-rust">struct A {
