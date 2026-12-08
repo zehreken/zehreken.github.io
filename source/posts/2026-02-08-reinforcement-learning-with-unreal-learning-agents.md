@@ -4,8 +4,7 @@ created = "2026-02-08"
 updated = "2026-02-08"
 tags = "#reinforcement-learning #artificial-intelligence"
 markdown = """
-I finished the [reinforcement learning tutorial](https://dev.epicgames.com/community/learning/courses/GAR/unreal-engine-learning-agents-5-5/bZnJ/unreal-engine-learning-agents-5-5) using Unreal's Learning Agents plugin some time ago. It is a great tutorial if you are looking for an introduction to reinforcement learning with the PPO algorithm and this post is for people who have completed it or are interested in doing the tutorial.
-When I finished the first part, it was really cool seeing the cars learning how to drive on a track they had never been on before. But I didn't really understand much about the underlying mechanism, PPO, encoder, decoder, policy, critic and so on.
+**I** finished the [reinforcement learning tutorial](https://dev.epicgames.com/community/learning/courses/GAR/unreal-engine-learning-agents-5-5/bZnJ/unreal-engine-learning-agents-5-5) using Unreal's Learning Agents plugin some time ago. It is a great tutorial if you are looking for an introduction to reinforcement learning with the PPO algorithm and this post is for people who have completed it or are interested in doing the tutorial. When I finished the first part, it was really cool seeing the cars learning how to drive on a track they had never been on before. But I didn't really understand much about the underlying mechanism, PPO, encoder, decoder, policy, critic and so on.
 
 <figure>
     <video src="/assets/2026-02-08-reinforcement-learning-with-unreal-learning-agents/cars_driving.mp4" controls playsinline>
@@ -17,7 +16,7 @@ When I finished the first part, it was really cool seeing the cars learning how 
 My interest in this just grew as I started reading the Reinforcement Learning bible by Richard S. Sutton and Andrew G. Barto and I decided to revisit the same tutorial to understand what is going on under the hood. The book is freely available [here](https://web.stanford.edu/class/psych209/Readings/SuttonBartoIPRLBook2ndEd.pdf) and highly recommended. While doing some reading I bumped into a debugging tool called TensorBoard, the standard for debugging artificial neural networks. Honestly it gave me the same feeling I had when I first learned about proper debuggers almost 2 decades ago.
 
 First you need to install TensorBoard specifically for the Python environment that ships with Unreal Editor. I really like that Unreal comes with its own Python Environment, unlike Unity. It is easier to start and I personally hate installing libraries without knowing what they are for.
-```
+```powershell
 pip -m install tensorboard
 ```
 
@@ -28,13 +27,13 @@ To be able to use TensorBoard with Unreal Editor, you also need to enable it in 
 </figure>
 
 Even though I successfully installed TensorBoard, I got the following warning when I started the simulation.
-```
+```text
 LogLearning: Display: Subprocess: Warning: Failed to Load TensorBoard: No module named 'tensorboard'. Please add manually to site-packages.
 LogLearning: Display: Subprocess:         "UseTensorBoard": false,
 ```
 
 Since Unreal logs are really crappy, it took me some time to figure this out. I needed to add this path
-```
+```text
 C:/Program Files/Epic Games/UE_5.5/Engine/Binaries/ThirdParty/Python3/Win64/Lib/site-packages
 ```
 to the Additional Paths list under Edit>Project Settings>Plugins>Python in Unreal Editor.
@@ -45,17 +44,17 @@ to the Additional Paths list under Edit>Project Settings>Plugins>Python in Unrea
 </figure>
 
 After adding the path to the list, I got this log which means that logging is active.
-```
+```text
 LogLearning: Display: Subprocess:         "UseTensorBoard": true,
 ```
 
 And then finally to see the visualized data, you need to run TensorBoard. Go to C:/Program Files/Epic Games/UE_5.5/Engine/Binaries/ThirdParty/Python3/Win64/Scripts and you should have tensorboard.exe there. If not that means you did not install it properly. You can do it by running the command below.
-```
+```powershell
 tensorboard.exe --logdir="[YourProjectPath]/Intermediate/LearningAgents/TensorBoard/runs"
 ```
 
 If it starts successfully, you should see a log like this
-```
+```text
 TensorBoard 2.20.0 at http://localhost:6006/ (Press CTRL+C to quit)
 ```
 The Address is where you can see the visualized data, just open your browser and paste the address.
@@ -77,8 +76,7 @@ The TensorBoard visualizations were immediately intuitive, likely because I had 
 
 **Average Reward Sum**: In the context of Unreal's Learning Agents, this represents the total reward an agent receives during an episode, averaged across all active agents in the training batch.
 
-Now we can see what is going on inside our car's brain, thanks to TensorBoard. Now it is time to play around with rewards. I'll write this in more detail in another post but basically rewards are how we communicate with the agent. Rewards can be either positive or negative, negative rewards are like punishment.
-Rewards are set in BP_SportsCarTrainingEnv blueprint. We can see in the image below that when the car moves along the spline, it is rewarded by 1.0 and when the car gets further away from the spline it is punished by -10.0. So in this example being close to the spline is ten times more important than moving along it. You can see the data from two different runs and how they converge similarly. The car agent drives decently after 2000 steps.
+Now we can see what is going on inside our car's brain, thanks to TensorBoard. Now it is time to play around with rewards. I'll write this in more detail in another post but basically rewards are how we communicate with the agent. Rewards can be either positive or negative, negative rewards are like punishment. Rewards are set in BP_SportsCarTrainingEnv blueprint. We can see in the image below that when the car moves along the spline, it is rewarded by 1.0 and when the car gets further away from the spline it is punished by -10.0. So in this example being close to the spline is ten times more important than moving along it. You can see the data from two different runs and how they converge similarly. The car agent drives decently after 2000 steps.
 
 <figure>
     <img src="/assets/2026-02-08-reinforcement-learning-with-unreal-learning-agents/rewards.png" alt="Rewards">

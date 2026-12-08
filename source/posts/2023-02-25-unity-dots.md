@@ -20,6 +20,5 @@ The following operations are considered structural changes:
 Physics
 * All physics objects that are in the scene but outside the subscene will be ignored since they don't get converted to entities.
 
-* A ```World``` organises entities into isolated groups. A World owns both an
-EntityManager and a set of Sytems. In a multiplayer game, it makes sense that client and server are different Worlds.
+* A `World` organises entities into isolated groups. A World owns both an EntityManager and a set of Sytems. In a multiplayer game, it makes sense that client and server are different Worlds.
 """

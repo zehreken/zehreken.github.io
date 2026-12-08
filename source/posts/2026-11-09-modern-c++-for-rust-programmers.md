@@ -4,7 +4,7 @@ created = "2026-11-09"
 updated = "2026-11-27"
 tags = "#c++ #rust #computer-science"
 markdown = """
-I have been doing a lot of C++ recently. I think nowadays it is especially a good area to explore due to the increased demand and investment in robotics. I have always wanted to get into robotics and electronics. Even though I don't have any hardware knowledge, I can get closer to it by working as low-level as possible.
+**I** have been doing a lot of C++ recently. I think nowadays it is especially a good area to explore due to the increased demand and investment in robotics. I have always wanted to get into robotics and electronics. Even though I don't have any hardware knowledge, I can get closer to it by working as low-level as possible.
 
 I programmed extensively in C++ more than a decade ago. Then I became a Unity developer. I think I had a really good run with Unity but now with the advancement of AI, I believe general-purpose commercial game engines will become a thing of the past. We are not there yet but I think it will be possible for anyone to roll out their own engine, specifically made for the game or application they want to make. This was not feasible before LLMs.
 
@@ -49,8 +49,8 @@ int main() {
 
 The output of the program is:
 
-```
-path: 
+```text
+path:
 size: 4
 has_pixels: 0
 ```
@@ -59,12 +59,12 @@ As you can see, path is valid but unspecified, size is copied so bar still has s
 
 I think this part is better handled in Rust. You can't use the object that is moved from after the operation. You can see it in the very simple example below.
 
-```
+```rust
 fn main() {
     let box_a = Box::new(5);
-    
+
     let box_b = box_a;
-    
+
     // Compile error: Rust compiler complains that box_a is moved, so we can't use it anymore
     // println!("box_a: {:p}->{}", box_a, box_a);
 }
@@ -112,7 +112,7 @@ int main() {
 
 And we get this output:
 
-```
+```text
 Creating Enemy: orc.png
 Use count: 2
 Creating Enemy: orc.png
@@ -184,7 +184,7 @@ int main() {
 
 Let's look at the output. TextureCache loads each texture once and then hands out shared pointers to the enemies. As we create enemies, the reference counter goes up, and as they get destroyed at the end of their scope, the use count drops to zero and the resources are freed. This is RAII in action.
 
-```
+```text
 Created orc.png->Use count: 1
 Creating Enemy: orc.png
 Created troll.png->Use count: 1

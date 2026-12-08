@@ -4,7 +4,7 @@ created = "2026-02-24"
 updated = "2026-02-24"
 tags = "#reinforcement-learning #artificial-intelligence"
 markdown = """
-I wanted to write more about my reinforcement learning experiments with Unreal Engine's Learning Agents plugin. And also wanted to complement my previous post with some more details. Please check [my previous post](/2026-02-08-reinforcement-learning-with-unreal-learning-agents) if you have not read it yet or need a refresher.
+**I** wanted to write more about my reinforcement learning experiments with Unreal Engine's Learning Agents plugin. And also wanted to complement my previous post with some more details. Please check [my previous post](/2026-02-08-reinforcement-learning-with-unreal-learning-agents) if you have not read it yet or need a refresher.
 
 Let's visit BP_SportsCarInteractor blueprint again and open SpecifyAgentObservation function. We will see that the agent only observes its velocity and only a single point on the spline. In this case, the point on the spline and the velocity of the car is part of the agent's environment. It is also mentioned in Sutton&Barto's RL book, that it may be sometimes confusing what is environment and what is not. For instance, velocity is part of the car's environment because the agent cannot directly control its velocity but only influence it with throttling, braking and steering.
 
@@ -24,14 +24,14 @@ I tried to come up with interesting ideas to improve observation space. I though
     <figcaption>TensorBoard graphs showing different observation spaces</figcaption>
 </figure>
 
-- Pink: 13 points 5 meters apart
-- Blue: 7 points 5 meters apart
-- Cyan: 13 points 2 meters apart
-- Red: 7 points 2 meters apart
-- Orange: 1 point only
+* Pink: 13 points 5 meters apart
+* Blue: 7 points 5 meters apart
+* Cyan: 13 points 2 meters apart
+* Red: 7 points 2 meters apart
+* Orange: 1 point only
 
 As you can see from the graphs, I realized that the further the agent sees, the better it drives, so to prove that I added another observation space, this time;
-- Green: 2 points 100 meters apart
+* Green: 2 points 100 meters apart
 
 but it didn't turn out as I expected, the car mostly drove fine but kept crashing into the wall at certain corners and performed much worse than the observation space with only 1 point.
 
@@ -62,8 +62,7 @@ Enabling snapshots in trainer settings enables you to save snapshots of Encoder,
 You can download this project from using [this link](https://github.com/zehreken/ue-learning-agents).
 
 ### What's Next
-I'll try to extend this post with these ideas soon or maybe write part III.
-Adaptive Observation Spacing: Instead of fixed distances between spline observation points, dynamically adjust the spacing based on track curvature at the car's current position. On tight curves, points are close together for precision. On straights, points spread further apart for lookahead. The observation vector size stays the same, but information density adapts to what's useful.
+I'll try to extend this post with these ideas soon or maybe write part III. Adaptive Observation Spacing: Instead of fixed distances between spline observation points, dynamically adjust the spacing based on track curvature at the car's current position. On tight curves, points are close together for precision. On straights, points spread further apart for lookahead. The observation vector size stays the same, but information density adapts to what's useful.
 
 Line of Sight Raycast: Cast a ray from the car along the spline and measure how far it travels before the track curves out of sight. Use this distance to dynamically set the lookahead range of observation points. The agent's effective vision emerges naturally from track geometry, generalizes to any track shape, and requires no manual tuning.
 """

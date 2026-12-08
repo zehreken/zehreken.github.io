@@ -6,20 +6,15 @@ tags = "#audio"
 markdown = """
 **It** is very important to speak the same language as the sound designer in game development. As a seasoned programmer in games without much audio programming experience, learning their jargon helps me a lot. Here are some useful terms for game audio programmers.
 
-**dB(decibel):** A unit to measure 'sound pressure level'. It is also a thing in
-logarithms.
+**dB(decibel):** A unit to measure 'sound pressure level'. It is also a thing in logarithms.
 
-**RMS:** Root mean square. It is basically the average, but for continuous
-signals, such as audio or electrical signals. Measured in dBs.
+**RMS:** Root mean square. It is basically the average, but for continuous signals, such as audio or electrical signals. Measured in dBs.
 
 **Peak:** Maximum value of an audio signal. Measuered in dBs.
 
-**Buffer underrun:** In audio context, a buffer underrun occurs when there are no
-more samples to read in the audio buffer. This can happen when the processing thread
-consumes the samples faster than the audio input device can produce.
+**Buffer underrun:** In audio context, a buffer underrun occurs when there are no more samples to read in the audio buffer. This can happen when the processing thread consumes the samples faster than the audio input device can produce.
 
-**Buffer overrun:** In audio context, similar to buffer underrun, buffer overrun occurs
-when the buffer is filled faster than the processing thread consumes.
+**Buffer overrun:** In audio context, similar to buffer underrun, buffer overrun occurs when the buffer is filled faster than the processing thread consumes.
 
 **Attenuation:** The combined effect of scattering and absorption is called attenuation.
 

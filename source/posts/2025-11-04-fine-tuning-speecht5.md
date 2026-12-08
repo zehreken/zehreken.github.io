@@ -1,5 +1,5 @@
 layout = "post"
-title = "Fine-tuning SpeechT5 to Imitate Me"
+title = "Fine-Tuning SpeechT5 to Imitate Me"
 created = "2025-11-04"
 updated = "2025-11-04"
 tags = "#artificial-intelligence #machine-learning"

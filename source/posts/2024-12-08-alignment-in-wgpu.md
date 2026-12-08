@@ -4,7 +4,7 @@ created = "2024-12-08"
 updated = "2026-11-30"
 tags = "#wgpu #rust #c++"
 markdown = """
-I've been hitting my head against the wall, trying to understand alignment in **wgpu** uniforms. This post is basically my notes and tests on **wgpu** alignment. I thought it might prove useful for others as well.
+**I've** been hitting my head against the wall, trying to understand alignment in **wgpu** uniforms. This post is basically my notes and tests on **wgpu** alignment. I thought it might prove useful for others as well.
 
 I used [this page](https://www.w3.org/TR/WGSL/#alignment-and-size) a lot, it has a lot of useful information. Instant surprise, `bool` in **WGSL** is 4 bytes. But then it does not really matter in this context since you cannot use it in a uniform.
 

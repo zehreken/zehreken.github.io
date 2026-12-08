@@ -7,30 +7,25 @@ markdown = """
 **Here** is a list of stuff that I find interesting and important while trying to learn the Rust Language.
 
 * std::mem::replace
-* https://rust-unofficial.github.io/too-many-lists/index.html
-A very good learning material, will give a deeper understanding after you finish the Rustbook.
+* https://rust-unofficial.github.io/too-many-lists/index.html A very good learning material, will give a deeper understanding after you finish the Rustbook.
 * rustc --explain [error code]
-* I always liked the material and documents from Microsoft, this one is also very good
-    https://docs.microsoft.com/en-us/learn/paths/rust-first-steps/
+* I always liked the material and documents from Microsoft, this one is also very good https://docs.microsoft.com/en-us/learn/paths/rust-first-steps/
 
 ### Variables
-Variables are often calleed _bindings_ in Rust. It makes sense since by default variables are immutable in Rust.
-Any variable that goes out of scope is _dropped_. Dropping means releasing the resources that are tied(bound) to that variable.
-Only one thing can own a piece of data at a time in Rust.
+Variables are often calleed _bindings_ in Rust. It makes sense since by default variables are immutable in Rust. Any variable that goes out of scope is _dropped_. Dropping means releasing the resources that are tied(bound) to that variable. Only one thing can own a piece of data at a time in Rust.
 
 A small note about lifetimes
-```
+```rust
 struct MyStruct<'lifetime>(&'lifetime str);
 ```
 This annotation means that the lifetime of MyStruct can not outlive the reference that holds in its fields.
 
 As of April 1st 2022, I understand the mut keyword better.
-```
+```rust
 fn my_function(mut x: i32)
 ```
-In this case **mut** modifies the variable x, not the variable that is passed. The passed variable
-does not need to be defined as **mut**.
-```
+In this case **mut** modifies the variable x, not the variable that is passed. The passed variable does not need to be defined as **mut**.
+```rust
 let v0 = vec![0, 1, 2];
 // v0.push(3); // error
 let mut v1 = v0;
@@ -39,7 +34,7 @@ v1.push(3);
 This is another interesting case. **v0** is not defined as **mut** and when I try to push into it, the compiler throws an error but you can bind **v0** to a mutable variable, in this case **v1**.
 
 As you know you can only have one mutable reference at a time. The code below does not compile because at the execution of line 5 there are 2 mutable references to the same variable **x**. But if you switch line 4 and 5 it compiles because mutable reference **y** is not used at that point.
-```
+```rust
 fn main() {
     let mut x = 100;
     let y = &mut x;
@@ -58,13 +53,11 @@ fn main() {
 ### Arrays
 An array can be defined in two ways:
 * A comma-separated list inside brackets
-* The initial value, followed by a semicolon, and then the length of the array in brackets
-Arrays are useful when you want your data allocated on the stack rather than the heap. They're also useful when you want to ensure you always have a fixed number of elements.
+* The initial value, followed by a semicolon, and then the length of the array in brackets Arrays are useful when you want your data allocated on the stack rather than the heap. They're also useful when you want to ensure you always have a fixed number of elements.
 
 ### Option
-Option<T> enum is used when the absence of a value is a possibility, known as null reference in some other languages.
-The two examples below are identical, a good explanation for _if let_
-```
+Option<T> enum is used when the absence of a value is a possibility, known as null reference in some other languages. The two examples below are identical, a good explanation for _if let_
+```rust
 // 1
 let some_number: Option<u8> = Some(7);
 match some_number {
@@ -80,16 +73,15 @@ if let Some(7) = some_number {
 
 ### Traits
 Two ways of having trait bounds
-```
+```rust
 // 1
 fn fn_one(value: &impl Trait) { ... }
 // 2
 fn fn_two&lt;T: Trait&gt;(value: &T) { ... }
 ```
 
-Iterator trait looks like this in Rust standard library
-One interesting thing is 'type Item'. It means every implementation of Iterator should return an associated type Item. 
-```
+Iterator trait looks like this in Rust standard library One interesting thing is 'type Item'. It means every implementation of Iterator should return an associated type Item.
+```rust
 trait Iterator {
     type Item;
     fn next(&mut self) -> Option&lt;Self::Item&gt;;
@@ -98,25 +90,24 @@ trait Iterator {
 
 ### (?) syntax sugar
 (?) is used to propagate errors. The two functions below are equivalent.
-```
+```rust
 fn function_1() -> Result(Success, Failure) {
-	match operation_that_might_fail() {
-		Ok(success) => success,
-		Err(failure) => return Err(failure),
-	}
+    match operation_that_might_fail() {
+        Ok(success) => success,
+        Err(failure) => return Err(failure),
+    }
 }
 
 fn function_2() -> Result(Success, Failuer) {
-	operation_that_might_fail()?
+    operation_that_might_fail()?
 }
 ```
 
-Fun topic about string literals
-https://doc.rust-lang.org/reference/tokens.html#raw-string-literals
+Fun topic about string literals https://doc.rust-lang.org/reference/tokens.html#raw-string-literals
 
 ### Conditional Compilation for Debug and Release Builds
 Here is a way to conditionally compile Rust code for Debug and Release builds
-```
+```rust
 #[cfg(debug_assertions)]
 fn example() {
     println!("Debugging enabled");

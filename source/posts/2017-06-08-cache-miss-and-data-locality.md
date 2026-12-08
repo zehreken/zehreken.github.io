@@ -15,52 +15,52 @@ The computer I am writing this post on is a Mid 2011 Mac Mini and according to t
 ### Cache Miss
 The reason for a cache miss is bad data locality. Let's examine this simple code piece written in c++.
 
-```
+```cpp
 class Big
 {
-	private:
-		int actor; // 32b primitive type
-		int clutter[262144]; // (1KB - 32b) Size of big is exactly 1KB
-	public:
-		void setActor(int size);
-		int getActor();
-		float getSizeInKB();
-		float getSizeInMB();
-		void fillClutter();
+    private:
+        int actor; // 32b primitive type
+        int clutter[262144]; // (1KB - 32b) Size of big is exactly 1KB
+    public:
+        void setActor(int size);
+        int getActor();
+        float getSizeInKB();
+        float getSizeInMB();
+        void fillClutter();
 };
 ```
 <figcaption>A class when instanced creates an object which is 1KB in size</figcaption>
 
 
-```
+```cpp
 class Small
 {
-	private:
-		int actor;
-	public:
-		void setActor(int size);
-		int getActor();
-		float getSizeInKB();
-		float getSizeInMB();
+    private:
+        int actor;
+    public:
+        void setActor(int size);
+        int getActor();
+        float getSizeInKB();
+        float getSizeInMB();
 };
 ```
 <figcaption>A class when instanced creates an object which is 32b in size</figcaption>
 
 
-```
+```cpp
 void loop()
 {
-	const int SIZE = 50000;
-	Big* bigs = new Big[SIZE];
-	for (int i = 0; i < SIZE; i++)
-	{
-		bigs[i].setActor(i);
-	}
-	Small* smalls = new Small[SIZE];
-	for (int i = 0; i < SIZE; i++)
-	{
-		smalls[i].setActor(i);
-	}
+    const int SIZE = 50000;
+    Big* bigs = new Big[SIZE];
+    for (int i = 0; i < SIZE; i++)
+    {
+        bigs[i].setActor(i);
+    }
+    Small* smalls = new Small[SIZE];
+    for (int i = 0; i < SIZE; i++)
+    {
+        smalls[i].setActor(i);
+    }
 }
 ```
 <figcaption>Here, we loop through the arrays</figcaption>
@@ -71,37 +71,37 @@ On average the second loop completes ~7 times faster than the first loop on my m
 Let's examine how our data is placed on the actual memory using **lldb**. You can also use **gdb**, they are very similar.
 
 Compile the script above using clang++ with -g flag to enable debugging with extra information. Here is the simple compile command.
-```
+```sh
 clang++ -g -o p main.cpp
 ```
 
 Load the program to lldb using
-```
+```sh
 lldb p
 ```
 
 and then add a simple breakpoint to pause the process without terminating it.
-```
+```text
 (lldb) b main.cpp: 125
 ```
 
 Run the program.
-```
+```text
 run
 ```
 
 At some point lldb will show the addresses of our two arrays because it is the output of our program, using those addresses we can examine the memory and see what they have - it may show different addresses on your computer.
-```
+```text
 Address of smalls: 0x1000c4000
 Address of bigs: 0x101000000
 ```
 
 Lets examine the first 32 elements of the _smalls_ array using
-```
+```text
 memory read -fx 0x1000c4000 0x1000c4000+128
 ```
 
-```
+```text
 0x1000c4000: 0x00000000 0x00000001 0x00000002 0x00000003
 0x1000c4010: 0x00000004 0x00000005 0x00000006 0x00000007
 0x1000c4020: 0x00000008 0x00000009 0x0000000a 0x0000000b
@@ -116,11 +116,11 @@ memory read -fx 0x1000c4000 0x1000c4000+128
 Look at how nicely the elements are stored on the memory. The first element is 0, the second is 1, the third is 2 and so on, as expected.
 
 Now let's examine the first 32 elements of the _bigs_ array using
-```
+```text
 memory read -fx 0x101000000 0x101000000+128
 ```
 
-```
+```text
 0x100200000: 0x00000000 0xffffffff 0xffffffff 0xffffffff
 0x100200010: 0xffffffff 0xffffffff 0xffffffff 0xffffffff
 0x100200020: 0xffffffff 0xffffffff 0xffffffff 0xffffffff

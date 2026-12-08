@@ -5,7 +5,8 @@ updated = "2022-07-10"
 tags = "#computer-science #rust #performance"
 markdown = """
 https://nnethercote.github.io/perf-book/profiling.html
-It has been some time since I've started to use Rust for my hobby projects. As you know when the projects get more complex, performance may become an issue. Here, I'm writing down the available options for profiling Rust programs on macOS for future reference but I'm sure most of the crates and tools are also usable in other operating systems.
+
+**It** has been some time since I've started to use Rust for my hobby projects. As you know when the projects get more complex, performance may become an issue. Here, I'm writing down the available options for profiling Rust programs on macOS for future reference but I'm sure most of the crates and tools are also usable in other operating systems.
 
 ### Xcode
 This is probably the only option you can find only on macOS. You can use Xcode to get a broad view of how your program behaves. You can see how much CPU time your program takes, how much memory it uses etc.
@@ -18,18 +19,15 @@ This is probably the only option you can find only on macOS. You can use Xcode t
 Go to "All Processes" on the top left of the screen and find your program. Press record and you should see the CPU time your program takes.
 
 ### puffin
-I'm very happy using puffin for profiling [modul](https://github.com/zehreken/modul).
-Puffin is opensource is and code is available on [github](https://github.com/EmbarkStudios/puffin).
-It is very simple to add puffin to your project and there is also a egui plugin so that you can have
-a live flamegraph in your program.
+I'm very happy using puffin for profiling [modul](https://github.com/zehreken/modul). Puffin is opensource is and code is available on [github](https://github.com/EmbarkStudios/puffin). It is very simple to add puffin to your project and there is also a egui plugin so that you can have a live flamegraph in your program.
 
 The simplest integration is like this. First you need to set scopes on at start up.
-```
+```rust
 puffin::set_scopes_on(true);
 ```
 
 I'm using miniquad and egui in my program so rendering the window is as simple as adding just a line.
-```
+```rust
 self.egui_mq.run(ctx, |egui_ctx| {
     draw_ui(&mut self.windows, egui_ctx, &mut self.modul);
     puffin_egui::profiler_window(egui_ctx); <-- this line only
@@ -37,7 +35,7 @@ self.egui_mq.run(ctx, |egui_ctx| {
 ```
 
 And once per frame you need to call
-```
+```rust
 fn update() {
     ...
     puffin::GlobalProfiler::lock().new_frame();
@@ -45,11 +43,11 @@ fn update() {
 ```
 
 You can then profile the scope or the function using puffin macros and also assign a name for easier analysis.
-```
+```rust
 puffin::profile_function!("function");
 ```
 or
-```
+```rust
 puffin::profile_scope!("scope");
 ```
 
