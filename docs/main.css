@@ -330,6 +330,14 @@ body main pre {
     box-sizing: border-box;
 }
 
+body main :not(pre) > code {
+    font-family: "Inconsolata-Regular", "Helvetica Neue", Helvetica, Arial;
+    background-color: rgb(240, 240, 240);
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
 body main>table,
 th,
 td {
